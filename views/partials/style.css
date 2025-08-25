@@ -1,0 +1,46 @@
+/* Blog cover image */
+.blog-cover {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+/* Author & comments */
+.author-section,
+.comments-section {
+  background-color: #ffffff;
+}
+
+.list-group-item {
+  transition: background-color 0.3s;
+}
+
+/* Dark Mode */
+.dark-mode body {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+.dark-mode .card,
+.dark-mode .author-section,
+.dark-mode .comments-section,
+.dark-mode .list-group-item {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+.dark-mode .text-muted {
+  color: #b0b0b0 !important;
+}
+
+.dark-mode .card-title,
+.dark-mode p,
+.dark-mode small {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .btn-primary {
+  background-color: #4a90e2;
+  border-color: #4a90e2;
+}

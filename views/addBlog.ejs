@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./partials/head') %>
+  <title>Add New Blog</title>
+
+  <style>
+    /* === Dark Mode === */
+    body.dark-mode {
+      background-color: #121212 !important;
+      color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .card,
+    body.dark-mode .blog-form-card {
+      background-color: #1e1e1e !important;
+      color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .form-control {
+      background-color: #2c2c2c !important;
+      color: #e0e0e0 !important;
+      border: 1px solid #444 !important;
+    }
+
+    body.dark-mode .btn-primary {
+      background-color: #4a90e2 !important;
+      border-color: #4a90e2 !important;
+    }
+
+    body.dark-mode .btn-primary:hover {
+      background-color: #0056d2 !important;
+    }
+
+    /* === Page Styling === */
+    body {
+      background: #f4f6f9;
+      min-height: 100vh;
+    }
+
+    .blog-form-card {
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .blog-form-card h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+      border-color: #4a90e2;
+    }
+
+    #body {
+      min-height: 200px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border-radius: 10px;
+      padding: 0.7rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056d2;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .blog-form-card {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+  <%- include('./partials/nav') %>
+
+  <div class="blog-form-card card shadow-sm border-0">
+    <h2>Add New Blog</h2>
+    <form action="/blog" method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="coverImage" class="form-label">Cover Image</label>
+        <input type="file" class="form-control" id="coverImage" name="coverImage" aria-describedby="coverImage"
+          required />
+      </div>
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="title" name="title" placeholder="Enter blog title" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="body" class="form-label">Body</label>
+        <textarea name="body" class="form-control" id="body" placeholder="Write your blog content here..."
+          required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Submit Blog</button>
+      </div>
+    </form>
+  </div>
+
+  <%- include('./partials/scripts') %>
+  <%- include('./partials/darkModeScript') %>
+</body>
+
+</html>

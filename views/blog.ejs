@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./partials/head') %>
+  <title>Blog</title>
+
+  <!-- Dark Mode CSS -->
+  <style>
+    /* Dark mode background and text */
+    body.dark-mode {
+      background-color: #121212 !important;
+      color: #e0e0e0 !important;
+    }
+
+    /* Cards, author, comments */
+    body.dark-mode .card,
+    body.dark-mode .author-section,
+    body.dark-mode .comments-section,
+    body.dark-mode .list-group-item {
+      background-color: #1e1e1e !important;
+      color: #e0e0e0 !important;
+    }
+
+    /* Muted text */
+    body.dark-mode .text-muted {
+      color: #b0b0b0 !important;
+    }
+
+    /* Buttons */
+    body.dark-mode .btn-primary {
+      background-color: #4a90e2 !important;
+      border-color: #4a90e2 !important;
+    }
+
+    /* Card titles and paragraphs */
+    body.dark-mode .card-title,
+    body.dark-mode p,
+    body.dark-mode small {
+      color: #e0e0e0 !important;
+    }
+
+    /* Input fields in dark mode */
+    body.dark-mode input,
+    body.dark-mode textarea {
+      background-color: #2c2c2c !important;
+      color: #e0e0e0 !important;
+      border: 1px solid #444 !important;
+    }
+
+    /* Navbar dark mode (optional if navbar supports) */
+    body.dark-mode .navbar,
+    body.dark-mode .navbar-nav .nav-link {
+      background-color: #1a1a1a !important;
+      color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .navbar .nav-link:hover {
+      color: #4a90e2 !important;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+  <%- include('./partials/nav') %>
+
+  <!-- Blog Content -->
+  <div class="container mt-4 mb-5">
+    <div class="card shadow-sm border-0 mb-4">
+      <img src="<%= blog.coverImageURL %>" class="card-img-top blog-cover" alt="Blog cover" />
+      <div class="card-body">
+        <h1 class="card-title mb-3 fw-bold text-dark">
+          <%= blog.title %>
+        </h1>
+        <p class="card-text fs-5" style="white-space: pre-line;">
+          <%= blog.body %>
+        </p>
+      </div>
+    </div>
+
+    <!-- Author Section -->
+    <div class="d-flex align-items-center p-3 shadow-sm rounded mb-4 author-section">
+      <img src="<%= blog.createdBy.profileImageURL %>" class="rounded-circle me-3 border" width="55" height="55"
+        alt="Author" />
+      <div>
+        <h6 class="mb-0 fw-bold">
+          <%= blog.createdBy.fullName %>
+        </h6>
+        <small class="text-muted">Author</small>
+      </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="p-4 rounded shadow-sm comments-section">
+      <h3 class="mb-3">Comments (<%= comments.length %>)</h3>
+
+      <% if (locals.user) { %>
+        <form action="/blog/comment/<%= blog._id %>" method="post" class="mb-4">
+          <div class="input-group flex-wrap">
+            <input type="text" name="content" class="form-control mb-2 mb-md-0" placeholder="Write a comment..." required />
+            <button class="btn btn-primary" type="submit">Add</button>
+          </div>
+        </form>
+      <% } %>
+
+      <!-- Comment List -->
+      <ul class="list-group list-group-flush">
+        <% comments.forEach(comment => { %>
+          <li class="list-group-item d-flex align-items-start flex-column flex-md-row">
+            <img src="<%= comment.createdBy.profileImageURL %>" class="rounded-circle me-3 mb-2 mb-md-0 border" width="45"
+              height="45" alt="User" />
+            <div class="flex-fill">
+              <strong><%= comment.createdBy.fullName %></strong>
+              <p class="mb-0 text-muted"><%= comment.content %></p>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+
+  <%- include('./partials/scripts') %>
+  <%- include('./partials/darkModeScript') %>
+</body>
+
+</html>
