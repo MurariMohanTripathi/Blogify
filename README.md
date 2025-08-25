@@ -1,6 +1,6 @@
 # Blogify 📝
 
-**Blogify** is a full-stack blogging platform where users can create, read, update, and delete blog posts. The project is built with **Node.js, Express, MongoDB**, and deployed on **AWS Elastic Beanstalk**.  
+**Blogify** is a full-stack blogging platform where users can create, read, blog posts. The project is built with **Node.js, Express, MongoDB**, and deployed on **AWS Elastic Beanstalk**.  
 
 ## Live Demo
 Check it out here: [Blogify Live](http://blogify-env.eba-5wpg9p66.ap-south-1.elasticbeanstalk.com/)
